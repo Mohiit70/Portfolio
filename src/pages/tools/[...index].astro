@@ -1,0 +1,22 @@
+---
+import { tools } from "../../library";
+import Layout from "../../Layout.astro";
+import ToolList from "../../ToolList.astro";
+
+export function getStaticPaths() {
+  return tools.length ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<Layout
+  title="Developer tools — Mohit Bisht"
+  description="A collection of small tools for everyday software development by Mohit Bisht."
+>
+  <h1>Tools</h1>
+  <p>Small utilities I build to save time on repetitive development tasks.</p>
+  <ToolList />
+  <p>
+    Have a task you’d like to automate?{" "}
+    <a href="/contact/">Tell me about it.</a>
+  </p>
+</Layout>

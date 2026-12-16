@@ -1,0 +1,97 @@
+---
+// A contour sketch generated at build time. Each line moves a little closer
+// to the viewer, with peaks displaced at several spatial frequencies.
+const lines = Array.from({ length: 34 }, (_, i) => {
+  const t = i / 33;
+  return Array.from({ length: 211 }, (_, j) => {
+    const x = j * 3.2,
+      u = x + 26 * t;
+    const peak = (p: number, w: number) => Math.exp(-(((u - p) / w) ** 2));
+    const y =
+      95 +
+      40 * t -
+      (1 - t) * (50 * peak(174, 72) + 26 * peak(290, 55) + 39 * peak(582, 95)) -
+      t * 27 * peak(435, 125) +
+      Math.sin(u * 0.037 + t * 3) * 6 +
+      Math.cos(u * 0.089 - t * 4) * 3 +
+      (1 - t) *
+        (Math.sin(u * 0.19) * 2 +
+          Math.cos(u * 0.44) * 1.6 +
+          Math.sin(u * 1.52) * 1.1);
+    return (j ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join("");
+});
+---
+
+<button type="button" class="sky" aria-label="Light up the mountain skyline">
+  <svg class="horizon" viewBox="0 0 672 144" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow">
+        <stop stop-color="#b9c3ff" stop-opacity=".94" />
+        <stop offset=".17" stop-color="#8998ff" stop-opacity=".72" />
+        <stop offset=".31" stop-color="#777fff" stop-opacity=".32" />
+        <stop offset=".58" stop-color="#6971ff" stop-opacity=".12" />
+        <stop offset="1" stop-color="#666bff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="sun" cx=".45" cy=".38" r=".67">
+        <stop class="sun-core" />
+        <stop offset="1" class="sun-edge" />
+      </radialGradient>
+    </defs>
+    <ellipse
+      class="flare"
+      cx="490"
+      cy="57"
+      rx="151"
+      ry="100"
+      fill="url(#glow)"
+      opacity="0"
+    />
+    <circle class="halo" cx="490" cy="57" r="84" fill="url(#glow)" />
+    <circle cx="490" cy="57" r="25" fill="url(#glow)" />
+    {Array.from({ length: 52 }, (_, n) => (
+      <circle
+        cx={(n * 137.8) % 672}
+        cy={((n * 31.2 + n * n) % 72) + 4}
+        r={n % 7 === 0 ? 1 : 0.55}
+        fill="currentColor"
+        opacity=".45"
+      />
+    ))}
+    <circle cx="490" cy="57" r="15" fill="url(#sun)" />
+    {lines.map((d, i) => (
+      <path
+        d={d + "V150H0Z"}
+        fill="var(--bg)"
+        stroke="currentColor"
+        stroke-width=".75"
+        stroke-opacity={0.75 - i * 0.019}
+      />
+    ))}
+    <ellipse
+      class="flare"
+      cx="490"
+      cy="90"
+      rx="190"
+      ry="46"
+      fill="url(#glow)"
+      opacity="0"
+      fill-opacity=".33"
+    />
+  </svg>
+</button>
+
+<script>
+  const sky = document.querySelector<HTMLButtonElement>(".sky")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  sky.addEventListener("click", () => {
+    for (const flare of sky.querySelectorAll(".flare")) {
+      const opacity = getComputedStyle(flare).opacity;
+      flare.getAnimations().forEach((animation) => animation.cancel());
+      flare.animate(
+        [{ opacity }, { opacity: 1, offset: 0.22 }, { opacity: 0 }],
+        { duration: reduced.matches ? 850 : 1800, easing: "ease-in-out" },
+      );
+    }
+  });
+</script>
