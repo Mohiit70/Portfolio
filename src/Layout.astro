@@ -1,0 +1,128 @@
+---
+import { tools } from "./library";
+import { profile } from "./profile";
+import Controls from "./Controls.astro";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "./style.css";
+import { ArrowLeft } from "lucide-astro";
+const { title, description, article } = Astro.props;
+const home = Astro.url.pathname === "/";
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const profiles = {
+  GitHub: "https://github.com/Mohiit70",
+  LinkedIn: "https://www.linkedin.com/in/mohit-bisht70/",
+  X: "https://x.com/MohitB_twt",
+  DEV: "https://dev.to/mohitb_twt",
+  Medium: "https://medium.com/@mail.mohitbisht",
+  Substack: "https://substack.com/@mohitbisht1",
+};
+const person = {
+  "@type": "Person",
+  name: "Mohit Bisht",
+  "@id": Astro.site && new URL("/#mohit-bisht", Astro.site).href,
+  jobTitle: profile.role,
+  description: profile.summary,
+  url: Astro.site?.href,
+  sameAs: Object.values(profiles),
+  knowsAbout: [
+    "TypeScript",
+    "Go",
+    "Cloud-native software development",
+    "DevOps",
+    "Kubernetes",
+    "Docker",
+    "SaaS",
+    "AI developer tools",
+  ],
+};
+const pageTypes: Record<string, string> = {
+  "/": "ProfilePage",
+  "/blog/": "Blog",
+  "/about/": "AboutPage",
+  "/contact/": "ContactPage",
+  "/tools/": "CollectionPage",
+};
+const page = {
+  "@context": "https://schema.org",
+  "@type": article
+    ? "BlogPosting"
+    : (pageTypes[Astro.url.pathname] ?? "WebPage"),
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: "en",
+  isPartOf: { "@type": "WebSite", name: "Mohit Bisht", url: Astro.site?.href },
+  ...(home ? { mainEntity: person } : { author: person }),
+  ...(article && {
+    headline: article.title,
+    datePublished: new Date(article.date + " UTC").toISOString().slice(0, 10),
+    articleSection: article.topic,
+    mainEntityOfPage: canonical,
+  }),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      try {
+        if (["light", "dark"].includes(localStorage.theme))
+          document.documentElement.style.colorScheme = localStorage.theme;
+      } catch {}
+    </script>
+    <title>{title}</title>
+    <meta name="author" content="Mohit Bisht" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="Site guide for language models"
+    />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:type"
+      content={article ? "article" : home ? "profile" : "website"}
+    />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(page).replace(/</g, "\\u003c")}
+    />
+  </head>
+  <body class="mx-auto max-w-[752px] px-6 sm:px-10 pt-7 sm:pt-10 pb-16">
+    <Controls />
+    {!home && (
+      <a class="mb-14 inline-flex items-center gap-2" href="/">
+        <ArrowLeft size={15} /> Mohit Bisht
+      </a>
+    )}
+    <main>
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-current/15 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <small>© {new Date().getFullYear()} Mohit Bisht</small>
+      <nav aria-label="Site information" class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        {tools.length > 0 && <a href="/tools/">Tools</a>}
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import activity from "./activity.json";
+const { counts, start, end } = activity;
+const day = (n: number) =>
+  new Date(Date.parse(start) + n * 86400000).toISOString().slice(0, 10);
+---
+
+<section id="activity">
+  <div class="head">
+    <h2>GitHub activity</h2>
+    <a href="https://github.com/Mohiit70">@Mohiit70</a>
+  </div>
+  <div class="calendar" aria-label="Daily GitHub contributions">
+    {counts.map((count, i) => (
+      <div
+        title={day(i) + " · " + count + " contributions"}
+        style={{ opacity: count ? Math.min(1, 0.4 + count / 12) : 0.09 }}
+      ></div>
+    ))}
+  </div>
+  <div class="flex justify-between flex-wrap gap-2 mt-3">
+    <small>{counts.reduce((a, b) => a + b, 0)} contributions</small>
+    <small>
+      {start} — {end}
+    </small>
+  </div>
+</section>

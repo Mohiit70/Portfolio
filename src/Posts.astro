@@ -1,0 +1,23 @@
+---
+import { posts } from "./library";
+import { ArrowUpRight } from "lucide-astro";
+const { source, limit } = Astro.props;
+const selection = posts
+  .filter((post) => !source || post.source === source)
+  .slice(0, limit ?? posts.length);
+---
+
+<ul>
+  {selection.map((post) => (
+    <li data-topic={post.topic}>
+      <a href={post.url} class="entry flex items-baseline gap-3 py-2.5">
+        <span>
+          {post.title} {post.url.startsWith("https:") && <ArrowUpRight />}
+        </span>
+        {!source && <small class="hidden sm:inline">{post.source}</small>}
+        <i class="grow"></i>
+        <small>{post.date.slice(3)}</small>
+      </a>
+    </li>
+  ))}
+</ul>

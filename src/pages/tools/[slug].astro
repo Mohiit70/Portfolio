@@ -1,0 +1,20 @@
+---
+import Layout from "../../Layout.astro";
+import { tools } from "../../library";
+export function getStaticPaths() {
+  return tools.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+const { title, description, Content } = Astro.props.tool;
+---
+
+<Layout title={title + " — Mohit Bisht"} description={description}>
+  <h1>{title}</h1>
+  <p class="mb-8">{description}</p>
+  <Content />
+  <p>
+    <a href="/tools/">All tools</a>
+  </p>
+</Layout>

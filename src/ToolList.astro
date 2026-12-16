@@ -1,0 +1,22 @@
+---
+import { tools } from "./library";
+import { ArrowRight } from "lucide-astro";
+const { limit } = Astro.props;
+---
+
+<ul>
+  {tools.slice(0, limit).map((tool) => (
+    <li>
+      <a
+        class="entry flex items-center justify-between gap-4 py-3"
+        href={tool.url}
+      >
+        <span>
+          <b>{tool.title}</b>
+          <span class="block text-sm opacity-75">{tool.description}</span>
+        </span>
+        <ArrowRight />
+      </a>
+    </li>
+  ))}
+</ul>

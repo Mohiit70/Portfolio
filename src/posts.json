@@ -1,0 +1,170 @@
+[
+  {
+    "title": "The Fraud Wasn’t in the Transaction. It Was in the Graph.",
+    "date": "18 Oct 2026",
+    "url": "https://medium.com/@mail.mohitbisht/the-fraud-wasnt-in-the-transaction-it-was-in-the-graph-df1e6c5bfc84",
+    "source": "Medium",
+    "topic": "AI"
+  },
+  {
+    "title": "Stop Guessing Prompts — 10 Techniques That Actually Work",
+    "date": "01 May 2026",
+    "url": "https://medium.com/@mail.mohitbisht/stop-guessing-prompts-10-techniques-that-actually-work-487f92e55732",
+    "source": "Medium",
+    "topic": "AI"
+  },
+  {
+    "title": "20 Git Commands I Use Daily That Most Developers Ignore",
+    "date": "29 Apr 2026",
+    "url": "https://medium.com/@mail.mohitbisht/20-git-commands-i-use-daily-that-most-developers-ignore-11b06122a709",
+    "source": "Medium",
+    "topic": "Engineering"
+  },
+  {
+    "title": "Stop Learning DevOps. Build These 5 Real Projects Instead",
+    "date": "20 Apr 2026",
+    "url": "https://medium.com/@mail.mohitbisht/stop-learning-devops-build-these-5-real-projects-instead-d1237668ea4f",
+    "source": "Medium",
+    "topic": "Cloud"
+  },
+  {
+    "title": "1 Project That Teaches You More Than 50 Tutorials",
+    "date": "18 Apr 2026",
+    "url": "https://medium.com/@mail.mohitbisht/1-project-that-teaches-you-more-than-50-tutorials-014025210b8a",
+    "source": "Medium",
+    "topic": "Engineering"
+  },
+  {
+    "title": "You Don’t Need 10 AWS Services. Just Learn These 4",
+    "date": "09 Apr 2026",
+    "url": "https://medium.com/codetodeploy/you-dont-need-10-aws-services-just-learn-these-4-dfb3ae4462f0",
+    "source": "Medium",
+    "topic": "Cloud"
+  },
+  {
+    "title": "50 kubectl Commands I Use Every Single Day — With Real Examples Nobody Shows You",
+    "date": "31 Mar 2026",
+    "url": "https://medium.com/codetodeploy/50-kubectl-commands-i-use-every-single-day-with-real-examples-nobody-shows-you-a36e337b3b54",
+    "source": "Medium",
+    "topic": "Cloud"
+  },
+  {
+    "title": "5 CI/CD Tools DevOps Engineers Actually Use in 2026",
+    "date": "20 Feb 2026",
+    "url": "https://aws.plainenglish.io/5-ci-cd-tools-devops-engineers-actually-use-in-2026-0637f1797093",
+    "source": "Medium",
+    "topic": "Cloud"
+  },
+  {
+    "title": "Stop Learning AWS Services. Learn These 5 Cloud Concepts Instead",
+    "date": "12 Feb 2026",
+    "url": "https://medium.com/codetodeploy/stop-learning-aws-services-learn-these-5-cloud-concepts-instead-1fcf68454a65",
+    "source": "Medium",
+    "topic": "Cloud"
+  },
+  {
+    "title": "5 Go Libraries That Make Backend Development Easier",
+    "date": "28 Jan 2026",
+    "url": "https://medium.com/codetodeploy/5-go-libraries-that-make-backend-development-easier-7df8e4c91049",
+    "source": "Medium",
+    "topic": "Engineering"
+  },
+  {
+    "source": "DEV",
+    "title": "FoodFacts API - AI-Powered Nutrition & Recipe REST API",
+    "date": "15 Dec 2025",
+    "url": "https://dev.to/mohitb_twt/foodfacts-api-ai-powered-nutrition-recipe-rest-api-4o77",
+    "topic": "AI"
+  },
+  {
+    "source": "DEV",
+    "title": "Cloudflare Went Down - Here's What Really Happened Today",
+    "date": "18 Nov 2025",
+    "url": "https://dev.to/mohitb_twt/cloudflare-went-down-heres-what-really-happened-today-54dg",
+    "topic": "Cloud"
+  },
+  {
+    "source": "DEV",
+    "title": "🎮 Exploring Amazon Q CLI Building a Simple Tic-Tac-Toe Game",
+    "date": "10 Jun 2025",
+    "url": "https://dev.to/mohitb_twt/exploring-amazon-q-cli-building-a-simple-tic-tac-toe-game-nid",
+    "topic": "AI"
+  },
+  {
+    "source": "DEV",
+    "title": "What The Pursuit of Happyness Taught Me About Solving Problems as a Developer",
+    "date": "20 Mar 2025",
+    "url": "https://dev.to/mohitb_twt/what-the-pursuit-of-happyness-taught-me-about-solving-problems-as-a-developer-43ag",
+    "topic": "Personal"
+  },
+  {
+    "source": "DEV",
+    "title": "From Photos to Pixels: Building a Retro Art Transformer with GitHub Copilot",
+    "date": "20 Jan 2025",
+    "url": "https://dev.to/mohitb_twt/from-photos-to-pixels-building-a-retro-art-transformer-with-github-copilot-1hc5",
+    "topic": "AI"
+  },
+  {
+    "source": "DEV",
+    "title": "Using LLaMA Models with Groq: A Beginner's Guide",
+    "date": "29 Sep 2024",
+    "url": "https://dev.to/mohitb_twt/using-llama-models-with-groq-a-beginners-guide-173f",
+    "topic": "AI"
+  },
+  {
+    "source": "Hashnode",
+    "title": "Beginner's Guide to Using LLaMA with Groq",
+    "date": "29 Sep 2024",
+    "url": "/blog/beginners-guide-to-using-llama-with-groq/",
+    "topic": "AI"
+  },
+  {
+    "source": "Hashnode",
+    "title": "Supercharging Dev Social Media with AI Magic",
+    "date": "26 Jul 2024",
+    "url": "/blog/supercharging-dev-social-media-with-ai-magic/",
+    "topic": "AI"
+  },
+  {
+    "source": "Hashnode",
+    "title": "Docker Explained: A Beginner's Guide",
+    "date": "07 May 2024",
+    "url": "/blog/docker-explained-a-beginners-guide/",
+    "topic": "Cloud"
+  },
+  {
+    "source": "Hashnode",
+    "title": "My Journey into Tech 🚀",
+    "date": "27 Apr 2023",
+    "url": "/blog/my-journey-into-tech/",
+    "topic": "Personal"
+  },
+  {
+    "source": "Hashnode",
+    "title": "Burnout to Breakthrough Finding My Passion in Web Development and Cloud Technologies",
+    "date": "29 Mar 2023",
+    "url": "/blog/burnout-to-breakthrough-finding-my-passion-in-web-development-and-cloud-technologies/",
+    "topic": "Personal"
+  },
+  {
+    "source": "Hashnode",
+    "title": "Mastering CSS Flexbox: Resources That Simplify and Solidify Your Understanding",
+    "date": "27 Mar 2023",
+    "url": "/blog/mastering-css-flexbox-resources-that-simplify-and-solidify-your-understanding/",
+    "topic": "Engineering"
+  },
+  {
+    "source": "Hashnode",
+    "title": "GitHub Student Developer Pack",
+    "date": "26 Mar 2023",
+    "url": "/blog/github-student-developer-pack/",
+    "topic": "Engineering"
+  },
+  {
+    "source": "Hashnode",
+    "title": "My First Open-Source Contribution: A Great Learning Experience",
+    "date": "25 Mar 2023",
+    "url": "/blog/my-first-open-source-contribution-a-great-learning-experience/",
+    "topic": "Personal"
+  }
+]
