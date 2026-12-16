@@ -1,0 +1,364 @@
+---
+import Layout from "../Layout.astro";
+import Horizon from "../Horizon.astro";
+import Workflow from "../Workflow.astro";
+import Activity from "../Activity.astro";
+import { tools } from "../library";
+import ToolList from "../ToolList.astro";
+import Posts from "../Posts.astro";
+import { ArrowUpRight, ArrowRight } from "lucide-astro";
+const projects = [
+  ["HackBuddy", "Ask Gemini to explain a bug in a code snippet.", "HackBuddy"],
+  ["GitStack", "Track GitHub activity and contributor trends.", "GitStack"],
+  [
+    "Hash Stash",
+    "Verify file uploads against records on Hedera.",
+    "Hash-Stash",
+  ],
+  ["Pixel Art", "Turn photos into pixel art and color palettes.", "pixel-art"],
+];
+---
+
+<Layout
+  title="Mohit Bisht — Software Engineer & Solo Builder"
+  description="Explore Mohit Bisht’s AI developer tools, TypeScript and Go projects, backend engineering experience, and writing on cloud-native software."
+>
+  <header>
+    <Horizon />
+    <div class="flex items-center justify-between gap-2">
+      <h1>Mohit Bisht</h1>
+      <div class="clock flex items-center gap-2" title="Local time in India">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="10" cy="10" r="9" />
+          <path id="hour" d="M10 10V5" />
+          <path id="minute" d="M10 10V3" />
+        </svg>
+        <small id="time">India</small>
+      </div>
+    </div>
+    <p class="intro">
+      Software engineer and solo builder. I build <em>AI developer tools</em>{" "}
+      and cloud-native services with TypeScript and Go.
+    </p>
+    <nav class="mt-6 flex items-center flex-wrap gap-x-6 gap-y-2 text-sm">
+      <a
+        class="social"
+        href="https://github.com/Mohiit70"
+        aria-label="GitHub"
+        title="GitHub"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z" />
+        </svg>
+      </a>
+      <a
+        class="social"
+        href="https://www.linkedin.com/in/mohit-bisht70/"
+        aria-label="LinkedIn"
+        title="LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.4v11H4zm1.7-5.6a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM10 9v11h3.4v-5.5c0-3.5 3.9-3.5 3.9 0V20h3.4v-6.6c0-5.5-5.3-5.6-7.4-3V9Z"
+          />
+        </svg>
+      </a>
+      <a
+        class="social"
+        href="https://x.com/MohitB_twt"
+        aria-label="X"
+        title="X"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M2 2h6.5l5.1 6.9L19.5 2H22l-7.2 8.4L23 22h-6.5l-5.6-7.7L4.3 22H1.8l7.9-9.2ZM5.4 3.8l12 16.4h2.2L7.6 3.8Z"
+          />
+        </svg>
+      </a>
+      <a
+        class="social"
+        href="mailto:mail.mohitbisht@gmail.com"
+        aria-label="Email Mohit Bisht"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5.5A2 2 0 0 1 4 4h16a2 2 0 0 1 2 1.5L12 12zM2 8l10 6.5L22 8v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
+        </svg>
+      </a>
+    </nav>
+  </header>
+  <section id="story" aria-label="About Mohit">
+    <p>
+      When a coding agent suggests a fix, I want to know what else it might
+      break. Try my <a href="#workflow">streaming response tests</a> to see how
+      a patch that removes duplicate tokens can also erase valid code.
+    </p>
+    <p>
+      I started publishing on Blogspot and building WordPress sites at 15. At
+      university, I learned full-stack development. Deploying my own code led me
+      to Docker, Kubernetes, and open-source work with CNCF.
+    </p>
+    <p>
+      I’ve won 10+ hackathons and helped open-source communities grow through
+      technical marketing and workshops. Teaching 500+ students taught me to pay
+      attention to the step everyone gets stuck on.
+    </p>
+    <p>
+      I bring that habit to building SaaS products solo. Before I write code, I
+      look at how people describe the problem in their own words.
+    </p>
+    <div class="now">
+      <span class="pulse"></span>Currently building{" "}
+      <b>SaaS tools for developers</b>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="head">
+      <h2>Selected projects</h2>
+    </div>
+    {projects.map(([name, summary, slug], i) => (
+      <div class="project-wrap">
+        <a
+          href={"https://github.com/Mohiit70/" + slug}
+          class="project group grid grid-cols-[24px_1fr_18px] sm:grid-cols-[24px_112px_1fr_18px] items-center gap-x-4 py-3"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            {i === 0 && (
+              <path d="M1 7 12 2 23 7 12 12Z M1 12l11 5 11-5M1 17l11 5 11-5" />
+            )}
+            {i === 1 &&
+              Array.from({ length: 4 }, (_, n) => (
+                <ellipse
+                  cx="12"
+                  cy="12"
+                  rx="4"
+                  ry="11"
+                  transform={"rotate(" + 45 * n + " 12 12)"}
+                />
+              ))}
+            {i === 2 && (
+              <path d="M12 1 22 7v10l-10 6-10-6V7Z M2 7l10 6 10-6M12 13v10M7 4l10 6v10" />
+            )}
+            {i === 3 && (
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M2 2h9v9H2zm0 11h9v9H2zm11 0h9v9h-9zm0-6h4v4h-4zm5-5h4v4h-4z"
+              />
+            )}
+          </svg>
+          <b>{name}</b>
+          <span class="col-start-2 sm:col-start-auto">{summary}</span>
+          <ArrowUpRight class="row-start-1 col-start-3 sm:col-start-auto sm:row-start-auto" />
+        </a>
+        <details class="peek">
+          <summary aria-label={"Preview " + name}>Preview</summary>
+          <div class="shot">
+            {slug === "GitStack" ? (
+              <pre><code>{'// GitStack · backend/main.go\nGET /api/stats\n\nIssues.ListByRepo()\nRepositories.ListContributors()\n          ↓\nJSON response → React dashboard'}</code></pre>
+            ) : (
+              <img
+                loading="lazy"
+                src={"/preview/" + slug + ".webp"}
+                alt={name + " interface"}
+              />
+            )}
+            <a href={"https://github.com/Mohiit70/" + slug}>
+              View source <ArrowUpRight />
+            </a>
+          </div>
+        </details>
+      </div>
+    ))}
+  </section>
+  {tools.length > 0 && (
+    <section id="tools">
+      <div class="head">
+        <h2>Tools</h2>
+        <a href="/tools/">
+          Browse tools <ArrowRight />
+        </a>
+      </div>
+      <ToolList limit={3} />
+    </section>
+  )}
+  <section id="experience">
+    <h2>Experience</h2>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Independent Software Engineer</b>
+          <span>Solo Builder · SaaS</span>
+        </span>
+        <small>Oct 2026 – Present</small>
+      </summary>
+      <p>
+        I look for recurring problems in search queries, build a first release,
+        and write the guide that takes a new user through their first task.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Software Engineer</b>
+          <span>Freelance</span>
+        </span>
+        <small>Jul 2026 – Sep 2026</small>
+      </summary>
+      <p>
+        I worked directly with clients to define what they needed, build the
+        software, and refine it based on their feedback.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Product &amp; Go-to-Market</b>
+          <span>Stealth startup · Contract</span>
+        </span>
+        <small>Mar 2026 – Jun 2026</small>
+      </summary>
+      <p>
+        I worked on SEO and answer engine optimization (AEO), focusing on the
+        questions potential customers ask when comparing products.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Software Engineer</b>
+          <span>Stealth SaaS startup · Poland</span>
+        </span>
+        <small>Oct 2025 – Jan 2026</small>
+      </summary>
+      <p>
+        I worked with a small engineering team to turn product requirements into
+        working SaaS features and fix bugs before release.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Software Engineering Intern</b>
+          <span>Hillbytes · Full-time</span>
+        </span>
+        <small>Jan 2025 – Jun 2025</small>
+      </summary>
+      <p>
+        I shipped full-stack features, from the backend services that handled
+        requests to the responsive interfaces customers used.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Social Media Manager</b>
+          <span>Fork N Forge · Full-time · Remote</span>
+        </span>
+        <small>Aug 2023 – Jan 2025</small>
+      </summary>
+      <p>
+        I managed the social publishing calendar and turned community news and
+        events into posts for developers.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Technical Marketing</b>
+          <span>DeCodeCafe Community · Full-time</span>
+        </span>
+        <small>Jun 2023 – Jan 2025</small>
+      </summary>
+      <p>
+        I wrote technical content that helped developers discover open- source
+        projects and understand how to get involved.
+      </p>
+    </details>
+    <details class="job">
+      <summary>
+        <span>
+          <b>Open Source Contributor</b>
+          <span>CNCF Zero to Merge</span>
+        </span>
+        <small>Aug 2023 – Sep 2023</small>
+      </summary>
+      <p>
+        I triaged GitHub issues, investigated bugs, and reviewed pull requests
+        across cloud-native projects using Go and Docker.
+      </p>
+    </details>
+  </section>
+  <Workflow />
+  <Activity />
+  <section id="blog">
+    <div class="head">
+      <h2>Writing</h2>
+      <a href="/blog/">
+        All posts <ArrowRight />
+      </a>
+    </div>
+    <Posts limit={4} />
+  </section>
+  <section id="recognition">
+    <h2>Recognition</h2>
+    <p class="flex justify-between gap-4">
+      <b>Linux Foundation LiFT Scholarship</b>
+      <small>2025</small>
+    </p>
+    <p class="flex justify-between gap-4">
+      <b>Dan Kohn Scholarship · KubeCon + CloudNativeCon</b>
+      <small>2024</small>
+    </p>
+  </section>
+  <section id="connect">
+    <h2>Connect</h2>
+    <p>
+      Working on AI coding tools or cloud infrastructure? I’d love to hear about
+      the problem your team is tackling.
+    </p>
+    <a
+      class="inline-block mt-4 underline underline-offset-4"
+      href="mailto:mail.mohitbisht@gmail.com"
+    >
+      mail.mohitbisht@gmail.com
+    </a>
+  </section>
+</Layout>
+<script>
+  function tick() {
+    const [h, m] = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+      .format(new Date())
+      .split(":");
+    document.querySelector("#time")!.textContent = h + ":" + m + " IST";
+    for (const [id, angle] of [
+      ["hour", +h * 30 + +m / 2],
+      ["minute", +m * 6],
+    ])
+      document
+        .querySelector("#" + id)!
+        .setAttribute("transform", "rotate(" + angle + " 10 10)");
+  }
+  tick();
+  setInterval(tick, 10000);
+</script>

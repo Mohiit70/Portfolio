@@ -1,0 +1,157 @@
+---
+import { FlaskConical, RotateCw } from "lucide-astro";
+import { cases, strategies, evaluate } from "./stream-eval";
+const initial = evaluate(1);
+const example = initial[2];
+---
+
+<div id="workflow" class="demo">
+  <div class="lab-head">
+    <small>
+      <FlaskConical size={15} /> AGENT WORKFLOW
+    </small>
+    <button id="rerun">
+      <RotateCw size={14} /> Run tests
+    </button>
+  </div>
+  <h3>Can we trust this patch?</h3>
+  <p>
+    After a reconnect, an AI coding assistant repeats part of its response.
+    Compare three fixes against the same eight streams.
+  </p>
+  <div class="strategies" role="group" aria-label="Reconstruction strategy">
+    {strategies.map((strategy, i) => (
+      <button aria-pressed={i === 1} data-strategy={i}>
+        {strategy.name}
+      </button>
+    ))}
+  </div>
+  <p id="method">{strategies[1].description}</p>
+  <div class="suite">
+    <div class="score">
+      <b id="total" role="status">
+        {initial.filter((t) => t.passed).length} / {cases.length} passed
+      </b>
+      <span id="decision">Hold patch</span>
+    </div>
+    <div class="checks" role="group" aria-label="Inspect a test case">
+      {initial.map((test, i) => (
+        <button
+          data-case={i}
+          data-pass={test.passed}
+          aria-pressed={i === 2}
+          title={test.name}
+          aria-label={test.name + (test.passed ? " passed" : " failed")}
+        >
+          <span>{test.passed ? "✓" : "×"}</span>
+          {String(i + 1).padStart(2, "0")}
+        </button>
+      ))}
+    </div>
+    <div aria-live="polite">
+      <b id="case-name">{example.name}</b>
+      <dl>
+        <dt>Events</dt>
+        <dd id="chunks">
+          {example.events.map(([id, text]) => (
+            <code>
+              {id} · {JSON.stringify(text)}
+            </code>
+          ))}
+        </dd>
+        <dt>Expected</dt>
+        <dd>
+          <code id="expected">{JSON.stringify(example.expected)}</code>
+        </dd>
+        <dt>Actual</dt>
+        <dd>
+          <code id="actual">{JSON.stringify(example.actual)}</code>
+        </dd>
+      </dl>
+      <p id="reason">{example.reason}</p>
+    </div>
+  </div>
+  <details class="protocol">
+    <summary>How the tests work</summary>
+    <p>
+      These are synthetic streams, evaluated locally in your browser. Each
+      response starts at ID 0. Replays keep the same ID. The test compares the
+      final text or error against a fixed expected result.
+    </p>
+    <p>
+      All eight checks must pass to proceed to review. This suite checks
+      reconstruction after delivery. It doesn’t measure model quality, latency,
+      or whether the last chunk was lost.
+    </p>
+  </details>
+</div>
+<script>
+  import { evaluate, strategies } from "./stream-eval";
+  const root = document.querySelector<HTMLElement>("#workflow")!;
+  const select = (id: string) => root.querySelector<HTMLElement>("#" + id)!;
+  const choices = Array.from(root.querySelectorAll("button[data-strategy]"));
+  const checks = Array.from(root.querySelectorAll("button[data-case]"));
+  let active = 1,
+    selected = 2;
+  let results = evaluate(active);
+  function inspect(index: number) {
+    selected = index;
+    const test = results[index];
+    checks.forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(i === index)),
+    );
+    select("case-name").textContent = test.name;
+    select("chunks").replaceChildren(
+      ...test.events.map(([id, text]) => {
+        const code = document.createElement("code");
+        code.textContent = id + " · " + JSON.stringify(text);
+        return code;
+      }),
+    );
+    select("expected").textContent = JSON.stringify(test.expected);
+    select("actual").textContent = JSON.stringify(test.actual);
+    select("actual").dataset.pass = String(test.passed);
+    select("reason").textContent = test.reason;
+  }
+  function run(index: number) {
+    active = index;
+    results = evaluate(index);
+    choices.forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(i === index)),
+    );
+    select("method").textContent = strategies[index].description;
+    const count = results.filter((test) => test.passed).length;
+    select("total").textContent = count + " / " + results.length + " passed";
+    select("decision").textContent =
+      count === results.length ? "Ready for review" : "Hold patch";
+    select("decision").dataset.pass = String(count === results.length);
+    checks.forEach((button, i) => {
+      const test = results[i];
+      button.setAttribute("data-pass", String(test.passed));
+      button.setAttribute(
+        "aria-label",
+        test.name + (test.passed ? " passed" : " failed"),
+      );
+      button.querySelector("span")!.textContent = test.passed ? "✓" : "×";
+    });
+    inspect(selected);
+  }
+  choices.forEach((button, i) =>
+    button.addEventListener("click", () => run(i)),
+  );
+  checks.forEach((button, i) =>
+    button.addEventListener("click", () => inspect(i)),
+  );
+  select("rerun").onclick = () => {
+    run(active);
+    select("total").textContent += " · rerun complete";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      checks.forEach((button, i) =>
+        button.animate([{ opacity: 0.25 }, { opacity: 1 }], {
+          duration: 300,
+          delay: i * 40,
+        }),
+      );
+  };
+  run(active);
+</script>

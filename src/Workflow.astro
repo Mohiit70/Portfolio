@@ -1,0 +1,63 @@
+---
+import {
+  CodeXml,
+  Braces,
+  Cloud,
+  Database,
+  Workflow,
+  Terminal,
+  Bot,
+  Telescope,
+} from "lucide-astro";
+import StreamEval from "./StreamEval.astro";
+import posts from "./posts.json";
+const stack = [
+  [CodeXml, "Languages", "Go, TypeScript, JavaScript, Python"],
+  [Braces, "Web", "React, Next.js, Astro, Node.js, Express, Tailwind CSS"],
+  [Cloud, "Infrastructure", "Docker, Kubernetes, AWS EC2 and S3, Linux, Nginx"],
+  [Database, "Data", "PostgreSQL, Redis, Firebase"],
+  [Workflow, "AI & APIs", "Gemini API, Llama, Groq, REST, GraphQL"],
+  [Terminal, "Tools", "Git, GitHub Actions, Postman"],
+] as const;
+---
+
+<section id="skills">
+  <h2>Skills &amp; Stack</h2>
+  <dl class="stack">
+    {stack.map(([Icon, name, tools]) => (
+      <div>
+        <dt>
+          <Icon />
+          {name}
+        </dt>
+        <dd>{tools}</dd>
+      </div>
+    ))}
+    <div>
+      <dt>
+        <Bot />
+        Coding agents
+      </dt>
+      <dd>
+        Claude Code · OpenAI Codex ·{" "}
+        <a href={posts.find((p) => p.title.includes("Copilot"))!.url}>
+          GitHub Copilot
+        </a>{" "}
+        ·{" "}
+        <a href={posts.find((p) => p.title.includes("Amazon Q"))!.url}>
+          Amazon Q CLI
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt>
+        <Telescope /> Exploring
+      </dt>
+      <dd>
+        OpenAI and Anthropic APIs, MCP, retrieval with pgvector, tool calling,
+        and LLM evaluations
+      </dd>
+    </div>
+  </dl>
+  <StreamEval />
+</section>

@@ -1,0 +1,134 @@
+---
+import { tools } from "./library";
+import { Search, Sun, Moon, Monitor } from "lucide-astro";
+const links = [
+  ["Home", "/"],
+  ["Selected projects", "/#projects"],
+  ["Experience", "/#experience"],
+  ["Skills & stack", "/#skills"],
+  ["Coding agent workflow", "/#workflow"],
+  ["GitHub activity", "/#activity"],
+  ["Writing", "/blog/"],
+  ...(tools.length ? [["Tools", "/tools/"]] : []),
+  ["About", "/about/"],
+  ["Contact", "/contact/"],
+];
+---
+
+<div class="controls">
+  <button id="open-search" aria-label="Search site" aria-haspopup="dialog">
+    <Search size={16} />
+    <kbd>⌘ K</kbd>
+  </button>
+  <button
+    id="mode"
+    title="System theme"
+    aria-label="System theme, switch to dark"
+  >
+    <Monitor />
+    <Moon hidden />
+    <Sun hidden />
+  </button>
+</div>
+<dialog aria-label="Quick navigation">
+  <div class="flex items-center gap-3 p-3">
+    <Search size={18} />
+    <input
+      type="search"
+      placeholder="Jump to…"
+      aria-label="Find section"
+      autofocus
+    />
+    <button id="close-search">Esc</button>
+  </div>
+  <nav>
+    {links.map(([name, url]) => (
+      <a href={url}>{name}</a>
+    ))}
+  </nav>
+  <p hidden id="no-match">
+    No matching sections
+  </p>
+</dialog>
+<script>
+  const mode = document.querySelector<HTMLButtonElement>("#mode")!;
+  const themes = ["system", "dark", "light"];
+  const preferred = matchMedia("(prefers-color-scheme: dark)");
+  const next = (i: number) => (preferred.matches ? [2, 0, 1][i] : [1, 2, 0][i]);
+  let index = 0;
+  preferred.addEventListener("change", () => theme(index));
+  if (!/Mac|iPhone|iPad/.test(navigator.platform))
+    document.querySelector("kbd")!.textContent = "Ctrl K";
+
+  function theme(i: number) {
+    index = i;
+    document.documentElement.style.colorScheme = i ? themes[i] : "light dark";
+    mode.title = themes[i] + " theme, switch to " + themes[next(i)];
+    mode.setAttribute("aria-label", mode.title);
+    Array.from(mode.children).forEach((icon, j) =>
+      icon.toggleAttribute("hidden", i !== j),
+    );
+  }
+  try {
+    theme(Math.max(0, themes.indexOf(localStorage.getItem("theme") || "")));
+  } catch {
+    theme(0);
+  }
+  mode.onclick = () => {
+    theme(next(index));
+    try {
+      localStorage.setItem("theme", themes[index]);
+    } catch {}
+  };
+  const dialog = document.querySelector("dialog")!;
+  const search = dialog.querySelector("input")!;
+  const links = Array.from(dialog.querySelectorAll("a"));
+  function filter() {
+    for (const a of links)
+      a.hidden = !a
+        .textContent!.toLowerCase()
+        .includes(search.value.trim().toLowerCase());
+    document.querySelector<HTMLElement>("#no-match")!.hidden = links.some(
+      (a) => !a.hidden,
+    );
+  }
+  function open() {
+    search.value = "";
+    filter();
+    dialog.showModal();
+    search.focus();
+  }
+  document.querySelector<HTMLButtonElement>("#open-search")!.onclick = open;
+  document.querySelector<HTMLButtonElement>("#close-search")!.onclick = () =>
+    dialog.close();
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      dialog.open ? dialog.close() : open();
+    }
+  });
+  search.oninput = filter;
+  dialog.onclick = (e) => {
+    if (e.target === dialog || (e.target as Element).closest("a"))
+      dialog.close();
+  };
+  dialog.onkeydown = (e) => {
+    const shown = links.filter((a) => !a.hidden);
+    if (e.key === "Enter" && document.activeElement === search) {
+      e.preventDefault();
+      shown[0]?.click();
+    }
+    if (["ArrowDown", "ArrowUp"].includes(e.key) && shown.length) {
+      e.preventDefault();
+      const selected = shown.findIndex((a) => a === document.activeElement);
+      shown[
+        selected < 0
+          ? e.key === "ArrowDown"
+            ? 0
+            : shown.length - 1
+          : (selected + (e.key === "ArrowDown" ? 1 : -1) + shown.length) %
+            shown.length
+      ].focus();
+    }
+  };
+</script>

@@ -1,0 +1,48 @@
+---
+import Layout from "../../Layout.astro";
+import { originals, posts } from "../../library";
+import archive from "../../archive.json";
+export function getStaticPaths() {
+  return [
+    ...originals.map((post) => ({
+      params: { slug: post.slug },
+      props: { post, body: null },
+    })),
+    ...Object.entries(archive).map(([slug, body]) => ({
+      params: { slug },
+      props: { body, post: posts.find((p) => p.url === `/blog/${slug}/`)! },
+    })),
+  ];
+}
+const { body, post } = Astro.props;
+const Content = "Content" in post ? post.Content : null;
+const description =
+  "description" in post
+    ? post.description
+    : post.title +
+      ". From Mohit Bisht’s Hashnode archive, published on " +
+      post.date +
+      ".";
+---
+
+<Layout
+  article={post}
+  title={post.title + " — Mohit Bisht"}
+  description={description}
+>
+  <h1>{post.title}</h1>
+  <p>
+    Mohit Bisht · {post.date}
+    {!Content && " · Originally on Hashnode"}
+  </p>
+  {Content ? (
+    <div class="reading">
+      <Content />
+    </div>
+  ) : (
+    <div class="reading" set:html={body} />
+  )}
+  <p>
+    <a href="/blog/">Back to the blog</a>
+  </p>
+</Layout>

@@ -1,0 +1,99 @@
+---
+import Layout from "../Layout.astro";
+import Posts from "../Posts.astro";
+import { posts, originals } from "../library";
+const sources = [
+  ...(originals.length ? ["Originals"] : []),
+  "Medium",
+  "DEV",
+  "Hashnode",
+];
+---
+
+<Layout
+  title="Engineering blog — Mohit Bisht"
+  description="Mohit Bisht’s tutorials and essays on AI, Go, DevOps and open source on this site, Medium, DEV and Hashnode."
+>
+  <h1>Blog</h1>
+  <p>
+    Engineering notes and tutorials on AI, cloud infrastructure, and open
+    source.
+  </p>
+  <nav
+    aria-label="Jump to publication"
+    class="mt-6 flex flex-wrap gap-x-6 gap-y-2"
+  >
+    {sources.map((source) => (
+      <a href={"#" + source.toLowerCase()}>
+        {source}{" "}
+        <small>{posts.filter((p) => p.source === source).length}</small>
+      </a>
+    ))}
+  </nav>
+  <div class="topics flex flex-wrap gap-4 mt-6">
+    {[
+      ...new Set([
+        "All",
+        "AI",
+        "Engineering",
+        "Cloud",
+        "Personal",
+        ...posts.map((post) => post.topic),
+      ]),
+    ].map((topic) => (
+      <button aria-pressed={topic === "All"}>{topic}</button>
+    ))}
+  </div>
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".topics button").forEach(
+        (button) =>
+          (button.onclick = () => {
+            const topic = button.textContent.trim();
+            document
+              .querySelectorAll(".topics button")
+              .forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === button)),
+              );
+            document
+              .querySelectorAll("section ul li[data-topic]")
+              .forEach(
+                (row) =>
+                  (row.hidden = topic !== "All" && row.dataset.topic !== topic),
+              );
+            document
+              .querySelectorAll("section:has(li[data-topic])")
+              .forEach((section) => {
+                const count = section.querySelectorAll(
+                  "li[data-topic]:not([hidden])",
+                ).length;
+                const jump = document.querySelector(
+                  'a[href="#' + section.id + '"]',
+                );
+                if (!jump) return;
+                section.hidden = jump.hidden = !count;
+                jump.querySelector("small").textContent = count;
+              });
+          }),
+      );
+    });
+  </script>
+  {sources.map((source) => (
+    <section id={source.toLowerCase()}>
+      <div class="head">
+        <h2>{source}</h2>
+        {source === "Medium" && (
+          <a href="https://medium.com/@mail.mohitbisht">View profile</a>
+        )}
+        {source === "DEV" && (
+          <a href="https://dev.to/mohitb_twt">View profile</a>
+        )}
+        {source === "Hashnode" && <small>Local archive</small>}
+      </div>
+      <Posts source={source} />
+    </section>
+  ))}
+  <p>
+    More writing on <a href="https://substack.com/@mohitbisht1">Substack</a>.
+  </p>
+</Layout>
